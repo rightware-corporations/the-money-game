@@ -1,0 +1,2 @@
+# Repository initialization
+Initial README commit 60fcb942bc437dbebdd8ffad00921cb27929694f. Engineering baseline af6bd902b3e8720f481731fef179e7c15bd7c890. Main and development created, feature branches separated. Public-safe subset of local V0.2; not a byte-for-byte upload. Media, private business material and local bootstrap script excluded. CI definition added in development, not yet validated.
