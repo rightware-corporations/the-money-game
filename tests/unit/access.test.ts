@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {canAccessSeason,canPerform,canReadOwnAffiliate,canWriteProgress,type Principal,type Grant} from '../../packages/domain/src/access.ts';
+const player:Principal={userId:'u1',roles:['player']};
+const admin:Principal={userId:'a1',roles:['admin']};
+const grant:Grant={userId:'u1',seasonId:'season-01',status:'active',startsAt:100,expiresAt:200};
+const access=(g:Grant|null,p:Principal|null=player,s='season-01',now=150)=>canAccessSeason(p,g,s,now);
+test('active matching grant permits access',()=>assert.equal(access(grant),true));
+test('anonymous and missing grant denied',()=>{assert.equal(access(grant,null),false);assert.equal(access(null),false)});
+test('cross-user and cross-season grants denied',()=>{assert.equal(access({...grant,userId:'u2'}),false);assert.equal(access(grant,player,'season-02'),false)});
+test('revoked and refunded grants denied',()=>{for(const status of ['revoked','refunded'] as const)assert.equal(access({...grant,status}),false)});
+test('time boundaries: start inclusive, expiry exclusive',()=>{assert.equal(access(grant,player,'season-01',99),false);assert.equal(access(grant,player,'season-01',100),true);assert.equal(access(grant,player,'season-01',200),false)});
+test('unlimited grant permitted; invalid timestamps denied',()=>{assert.equal(access({...grant,expiresAt:null}),true);assert.equal(access({...grant,startsAt:NaN}),false);assert.equal(access({...grant,expiresAt:Infinity}),false);assert.equal(access(grant,player,'season-01',NaN),false)});
+test('admin role does not bypass paid content grant',()=>assert.equal(access(grant,admin),false));
+test('editor and finance roles separated',()=>{const e:Principal={userId:'e',roles:['content_editor']};const f:Principal={userId:'f',roles:['finance_operator']};assert.equal(canPerform(e,'content:manage'),true);assert.equal(canPerform(e,'finance:reconcile'),false);assert.equal(canPerform(f,'finance:reconcile'),true);assert.equal(canPerform(f,'content:manage'),false)});
+test('admin operations deny player and anonymous',()=>{assert.equal(canPerform(player,'users:manage'),false);assert.equal(canPerform(null,'audit:read'),false);assert.equal(canPerform(admin,'audit:read'),true)});
+test('affiliate ownership enforced',()=>{const p:Principal={userId:'p',roles:['partner']};assert.equal(canReadOwnAffiliate(p,'p'),true);assert.equal(canReadOwnAffiliate(p,'q'),false);assert.equal(canReadOwnAffiliate(player,'u1'),false)});
+test('progress requires ownership and active access',()=>{assert.equal(canWriteProgress(player,'u1',grant,'season-01',150),true);assert.equal(canWriteProgress(player,'u2',grant,'season-01',150),false);assert.equal(canWriteProgress(player,'u1',grant,'season-01',200),false)});

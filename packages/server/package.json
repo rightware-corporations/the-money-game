@@ -1,0 +1,11 @@
+{
+  "name": "@tmg/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@tmg/domain": "0.1.0",
+    "@tmg/contracts": "0.1.0"
+  }
+}

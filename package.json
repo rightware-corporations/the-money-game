@@ -1,0 +1,23 @@
+{
+  "name": "the-money-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@tmg/web",
+    "build": "npm run build --workspace=@tmg/web",
+    "typecheck": "npm run typecheck --workspace=@tmg/web",
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0"
+  }
+}
