@@ -1,12 +1,10 @@
 # TMG engineering handoff — 2026-12-09
-Public repository authorized. No real secrets, private documents, unlicensed assets, live sales or production deployment.
-## Repository and evidence
-- main: af6bd902b3e8720f481731fef179e7c15bd7c890.
-- Previous development baseline c27b5a47844a817505b817b4aecb59c37453eecf: GitHub Actions run 48156435504 completed success; domain test job, dependency install, typecheck and Next.js build confirmed. Lockfile was not committed.
-- Frontend feat/tmg-frontend-foundation @ 827a8ef7f09f5389905a4c143997fcd56934ffe9: shared public layout, season and episode detail routes, about and campaign preview, 404 and 8 browser cases across desktop/mobile. No approved media, signup, checkout or player yet.
-- Backend feat/tmg-backend-foundation @ b28548622fe051433b17b08d25896f982da7ff5e: two SQL migrations, nine draft episodes, constraint checks, published-only catalog view, disposable DB runner. Not yet wired to application.
-- Development: CI expanded to retain generated lockfile artifact, conditionally execute browser tests, and run PostgreSQL 16 service validation when runner exists. New jobs pending actual execution.
+Public repository authorized. No real credentials, private proposals, unlicensed media, live sales or production deployment.
+## Baseline
+main af6bd902b3e8720f481731fef179e7c15bd7c890 unchanged.
+development e80b8118abee3fe0d51a34df70bdbc84694d4a03: PR #1 and #2 merged after individual CI success. Frontend run 48186213293 confirmed browser, typecheck and build; backend run 48186219500 confirmed actual SQL validation and build. Combined development CI must be checked separately.
+## Current branch
+feat/tmg-identity-player: migration 003, alpha one-time invites, hash-only session persistence, role checks and protected Player Portal, PostgreSQL-scoped library, sign-in and logout, integration and browser suites. First implementation commit 134d9ffc9007be97766c3dcbb659e0343d303c6e; subsequent CI commit adds real disposable database for test runs.
+Identity design is provisional invitation-only (no public self-registration or password handling); production provider, recovery, abuse protection, runtime privilege separation and audit remain required. No streaming, commerce or payments yet.
 ## Gates
-No merges until exact PR HEAD checks are inspected. A skipped SQL/browser step is not a PASS. Lockfile must be committed before reproducible release. No local network/psql available. Do not confuse editorial preview with authorized content access.
-## Next
-Review PR evidence; resolve failures; obtain and commit lockfile; merge validated changes to development. Then verified identity and protected player portal. Handoff-first/last, no live service without authorization.
+Inspect exact HEAD CI and do not treat skipped jobs as pass. Lockfile artifact needs retrieval and commit; current installs exploratory. Do not deploy or enable sales. After validated identity, implement resource access and progress updates, content management, then checkout and streaming. Handoff-first/last.

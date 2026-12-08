@@ -17,6 +17,30 @@ jobs:
       - run: npm test
   application:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tmg_ci
+          POSTGRES_USER: tmg_ci
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tmg_ci -d tmg_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TMG_DATABASE_URL: postgresql://tmg_ci:disposable-ci-only@127.0.0.1:5432/tmg_ci
+      TMG_ORIGIN: http://127.0.0.1:3100
+      TMG_ALLOW_LOOPBACK_HTTP: '1'
+      TMG_DISPOSABLE_DB: '1'
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGDATABASE: tmg_ci
+      PGUSER: tmg_ci
+      PGPASSWORD: disposable-ci-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +57,12 @@ jobs:
           name: resolved-npm-lockfile
           path: package-lock.json
           if-no-files-found: error
+      - name: Initialize disposable integration database
+        if: ${{ hashFiles('tests/integration/identity.test.ts') != '' }}
+        run: bash scripts/test-postgres.sh
+      - name: Identity integration tests
+        if: ${{ hashFiles('tests/integration/identity.test.ts') != '' }}
+        run: npm run test:integration
       - name: Install Chromium for browser checks
         if: ${{ hashFiles('playwright.config.ts') != '' }}
         run: npx playwright install --with-deps chromium
