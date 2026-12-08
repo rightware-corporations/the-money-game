@@ -1,0 +1,5 @@
+import { notFound } from 'next/navigation';
+import { getSeasonCatalog } from '@tmg/server';
+import { Eyebrow, ActionLink } from '@tmg/ui';
+export function generateStaticParams(){return getSeasonCatalog().episodes.map(e=>({id:e.id}));}
+export default async function EpisodePage({params}:{params:Promise<{id:string}>}){const {id}=await params;const episodes=getSeasonCatalog().episodes;const episode=episodes.find(e=>e.id===id);if(!episode)notFound();const next=episodes.find(e=>e.position===episode.position+1);return <section className="detail-grid"><div className="detail-art" aria-hidden="true">{String(episode.position).padStart(2,'0')}</div><div><Eyebrow>SEASON 01 / EP {String(episode.position).padStart(2,'0')}</Eyebrow><h1>{episode.title}</h1><p>{episode.description}</p><p className="note">Pré-visualização editorial. O episódio audiovisual ainda não está disponível.</p><div className="actions"><ActionLink href="/temporada">Todos os episódios</ActionLink>{next&&<ActionLink href={'/episodios/'+next.id} secondary>Próximo: {next.title}</ActionLink>}</div></div></section>;}

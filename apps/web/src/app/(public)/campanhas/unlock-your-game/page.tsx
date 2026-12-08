@@ -1,0 +1,3 @@
+import { Eyebrow, ActionLink } from '@tmg/ui';
+export const metadata={title:'Unlock Your Game | THE MONEY GAME'};
+export default function Campaign(){return <section className="campaign-detail"><Eyebrow>CAMPAIGN 01 / UNLOCK YOUR GAME</Eyebrow><h1>Antes de jogares,<br/>descobre o outro jogo.</h1><p>O desejo de jogar GTA VI é o ponto de partida para uma conversa sobre oportunidades, recursos e escolhas económicas.</p><p>Uma história sobre a juventude moçambicana. Nove episódios. Um próximo movimento.</p><ActionLink href="/temporada">Descobrir a temporada</ActionLink><p className="note">Conceito independente em desenvolvimento. Sem afiliação à Rockstar Games ou PlayStation. Sem garantia de rendimentos ou aquisição de consola.</p></section>;}

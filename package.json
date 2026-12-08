@@ -14,10 +14,12 @@
     "dev": "npm run dev --workspace=@tmg/web",
     "build": "npm run build --workspace=@tmg/web",
     "typecheck": "npm run typecheck --workspace=@tmg/web",
-    "test": "node --experimental-strip-types --test tests/unit/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "@playwright/test": "^1.56.0"
   }
 }
