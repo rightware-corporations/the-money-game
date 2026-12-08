@@ -1,11 +1,12 @@
-# TMG engineering handoff — 2026-12-08
-Public repository explicitly authorized. Do not commit credentials, personal data, private proposals, or unlicensed media. No launch, active sales, pricing, partnership terms or paid services authorized.
-## Verified repository
-Base main af6bd902b3e8720f481731fef179e7c15bd7c890 — 47 files, modular Next.js application, nine-episode preview, pure access policy, health/catalog endpoints in source.
-Frontend branch feat/tmg-frontend-foundation @ a36f4c5ce67bd9edb8783bc23e648fe0c1a7ce10 — reusable design components and public sections; build and browser checks pending.
-Backend branch feat/tmg-backend-foundation @ e60162db81992087913612deb69522e1506cf72b — initial PostgreSQL schema, seed and constraint tests; execution pending.
-Neither feature branch merged. Development adds exploratory CI; package-lock.json must be generated and committed before release gate. No real identity, checkout, streaming or runtime DB wiring.
-## Evidence
-Local prior V0.2 domain suite rerun: 14/14 PASS; isolated TS typecheck PASS. Container GitHub DNS unavailable; exact remote checkout, Next build and SQL tests not yet verified. CI status must be inspected independently; no PASS claim for remote.
+# TMG engineering handoff — 2026-12-09
+Public repository authorized. No real secrets, private documents, unlicensed assets, live sales or production deployment.
+## Repository and evidence
+- main: af6bd902b3e8720f481731fef179e7c15bd7c890.
+- Previous development baseline c27b5a47844a817505b817b4aecb59c37453eecf: GitHub Actions run 48156435504 completed success; domain test job, dependency install, typecheck and Next.js build confirmed. Lockfile was not committed.
+- Frontend feat/tmg-frontend-foundation @ 827a8ef7f09f5389905a4c143997fcd56934ffe9: shared public layout, season and episode detail routes, about and campaign preview, 404 and 8 browser cases across desktop/mobile. No approved media, signup, checkout or player yet.
+- Backend feat/tmg-backend-foundation @ b28548622fe051433b17b08d25896f982da7ff5e: two SQL migrations, nine draft episodes, constraint checks, published-only catalog view, disposable DB runner. Not yet wired to application.
+- Development: CI expanded to retain generated lockfile artifact, conditionally execute browser tests, and run PostgreSQL 16 service validation when runner exists. New jobs pending actual execution.
+## Gates
+No merges until exact PR HEAD checks are inspected. A skipped SQL/browser step is not a PASS. Lockfile must be committed before reproducible release. No local network/psql available. Do not confuse editorial preview with authorized content access.
 ## Next
-Frontend: ENG-004B responsive browser verification, asset approval, public journeys. Backend: ENG-005B execute SQL in disposable PostgreSQL, migrate safely, introduce restricted runtime role, identity adapter. Coordinate shared contracts, then integrate via PRs into development. Maintain handoff-first/last.
+Review PR evidence; resolve failures; obtain and commit lockfile; merge validated changes to development. Then verified identity and protected player portal. Handoff-first/last, no live service without authorization.

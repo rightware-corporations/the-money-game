@@ -27,3 +27,46 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else echo "::warning::Lockfile missing; exploratory build only"; npm install --no-audit --no-fund; fi
       - run: npm run typecheck
       - run: npm run build
+      - name: Preserve resolved lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: resolved-npm-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+      - name: Install Chromium for browser checks
+        if: ${{ hashFiles('playwright.config.ts') != '' }}
+        run: npx playwright install --with-deps chromium
+      - name: Browser journeys (desktop and mobile)
+        if: ${{ hashFiles('playwright.config.ts') != '' }}
+        run: npm run test:e2e
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tmg_ci
+          POSTGRES_USER: tmg_ci
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tmg_ci -d tmg_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate migrations and SQL constraints
+        if: ${{ hashFiles('scripts/test-postgres.sh') != '' }}
+        env:
+          TMG_DISPOSABLE_DB: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGDATABASE: tmg_ci
+          PGUSER: tmg_ci
+          PGPASSWORD: disposable-ci-only
+        run: bash scripts/test-postgres.sh
+      - name: Report unavailable SQL suite
+        if: ${{ hashFiles('scripts/test-postgres.sh') == '' }}
+        run: echo "::notice::SQL validation not present on this branch; not a database PASS"
