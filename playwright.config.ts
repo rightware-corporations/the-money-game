@@ -1,0 +1,2 @@
+import { defineConfig, devices } from '@playwright/test';
+export default defineConfig({testDir:'./tests/e2e',use:{baseURL:'http://127.0.0.1:3100'},reporter:'list',webServer:{command:'npm run start --workspace=@tmg/web -- --hostname 127.0.0.1 --port 3100',url:'http://127.0.0.1:3100/api/health',reuseExistingServer:false,timeout:120000},projects:[{name:'desktop',use:{...devices['Desktop Chrome']}},{name:'mobile',use:{...devices['Pixel 7']}}]});

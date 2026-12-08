@@ -1,0 +1,2 @@
+# ENG-004A — Design system and public preview
+Implemented brand palette, reusable typography/CTA/section/episode components, responsive navigation, reduced-motion preference, keyboard focus and public preview sections for nine episodes, seven worlds and planned resources. No stock or generated imagery committed. Artwork and final font selection pending. No purchase or signup flow. Build, browser and accessibility checks pending execution. Keep changes scoped to apps/web and packages/ui; coordinate with backend before protected pages.

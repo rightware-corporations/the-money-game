@@ -1,0 +1,2 @@
+# ENG-004B/C public journeys
+Shared public layout, season catalog, nine episode detail pages, campaign concept, about, not-found, responsive improvements and eight browser cases (four per viewport). No registration, waitlist, payments, live media or approved campaign photography yet. Browser tests require installed dependencies and a production build. No execution claimed at authoring time.
