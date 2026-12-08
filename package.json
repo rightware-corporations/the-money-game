@@ -15,7 +15,8 @@
     "build": "npm run build --workspace=@tmg/web",
     "typecheck": "npm run typecheck --workspace=@tmg/web",
     "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:integration": "node --experimental-strip-types --test tests/integration/*.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
