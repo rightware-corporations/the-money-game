@@ -1,0 +1,2 @@
+# ENG-005A — Database foundation
+Six tables, five roles, nine draft episodes and a transactional SQL constraint test. No prices, personal data or real credentials. SQL written, not executed. Next: validate on disposable PostgreSQL, introduce migration tracking and restricted DB credentials, connect identity and authorization, then implement commerce and payment provenance. No real access should be granted by seed data.
