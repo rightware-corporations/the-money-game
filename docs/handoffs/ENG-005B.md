@@ -1,0 +1,2 @@
+# ENG-005B — PostgreSQL validation package
+Added published-only catalog projection, seven additional constraint/projection checks, and a guarded disposable-database runner. The existing 001 migration and seed are retained unchanged. Database execution is pending CI; no live data or real database credentials were used. Next: inspect SQL CI, add migration ledger, runtime privileges and an authenticated server adapter.
