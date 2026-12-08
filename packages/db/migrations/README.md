@@ -1,9 +1,6 @@
 # Database foundation
-001 creates identity, roles, seasons, episodes, entitlements and progress.
-Apply once to an empty disposable PostgreSQL database (13+):
-```sh
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f packages/db/migrations/001_identity_content.sql
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f packages/db/seeds/001_season_preview.sql
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f packages/db/tests/001_constraints.sql
-```
-No migration runner, runtime database role, authentication adapter, or live connection yet. Do not run on production. Active grants may need expiry reconciliation before new grants are issued; commerce source and payment audit tables are future migrations. SQL not executed in the authoring environment.
+001: identity, roles, seasons, episodes, entitlements and progress.
+002: published-only catalog projection (draft content remains private).
+Use unique episode identifiers across future seasons, e.g. s02-ep01.
+Run scripts/test-postgres.sh ONLY against an empty disposable database named tmg_ci at 127.0.0.1 with TMG_DISPOSABLE_DB=1. Configure PGUSER, PGPASSWORD, PGPORT as appropriate; do not commit credentials. GitHub Actions will provision the disposable database on PR validation.
+No migration ledger or production runtime credentials yet. The current API is still an in-memory editorial preview, not a consumer of the view. Runtime grants and verified identity adapter remain pending.
